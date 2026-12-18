@@ -7,8 +7,8 @@ import { site } from "@/lib/site"
 
 export const metadata: Metadata = pageMetadata({
   path: "/guides",
-  title: "Car aircon guides",
-  description: `Plain-English guides to your car's aircon: fuel use, cooling a hot car, recirculation, looking after it and checking it on a used car. From ${site.name}, ${site.city}.`,
+  title: "Car aircon guides: problems, fixes and tips",
+  description: `Car aircon guides: why it isn't cold, smells or makes a noise, how often to regas, demisting, fuel use and looking after it. From ${site.shortName}, ${site.city}.`,
 })
 
 export default function Guides() {
@@ -20,7 +20,12 @@ export default function Guides() {
           { href: "/guides", label: "Guides" },
         ]}
         title="Car aircon guides"
-        intro={<p>Practical answers about your car's aircon, with links to the research behind them.</p>}
+        intro={
+          <p>
+            Practical answers about your car's aircon, with links to the research behind them. Start with the problem you have, or read how
+            the aircon works.
+          </p>
+        }
         buttons={false}
       />
       <div className="mx-auto max-w-4xl px-4 py-16 lg:px-8">

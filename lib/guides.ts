@@ -3,6 +3,8 @@
 // for numbered source links. Sources are numbered in the order the text first cites them.
 // Keep business claims to what the owner has confirmed (see lib/site.ts).
 
+import { decemberGuides } from "@/lib/guides-2026-12"
+
 export type Source = { id: string; label: string; url: string }
 
 export type Block =
@@ -17,10 +19,15 @@ export type Guide = {
   // Short name for lists and breadcrumbs.
   label: string
   h1: string
+  // The search title (the layout adds " | ProRegas") and description. Keep the title under about 49 characters and the
+  // description between about 140 and 160, so neither is cut off in search results.
   metaTitle: string
   metaDescription: string
+  // The longer description shown on the guides page and in "More answers" lists. Defaults to metaDescription.
+  summary?: string
   intro: string
   published: string // YYYY-MM-DD
+  updated?: string // YYYY-MM-DD, when the text last changed
   sections: { heading: string; blocks: Block[] }[]
   faqs: { q: string; a: string }[]
   related: { href: string; label: string }[]
@@ -131,7 +138,7 @@ export const guides: Guide[] = [
     slug: "does-car-aircon-use-more-fuel",
     label: "Does aircon use more fuel?",
     h1: "Does car aircon use more fuel? Aircon vs windows down",
-    metaTitle: "Does car aircon use more fuel? Aircon vs windows down",
+    metaTitle: "Does car aircon use more fuel? Aircon vs windows",
     metaDescription:
       "How much fuel your car's aircon really uses, when opening the windows is cheaper, and simple ways to stay cool for less. With test results from US researchers.",
     intro:
@@ -252,8 +259,10 @@ export const guides: Guide[] = [
     slug: "how-to-cool-down-a-hot-car",
     label: "Cool down a hot car fast",
     h1: "How to cool down a hot car fast",
-    metaTitle: "How to cool down a hot car fast, and stay safe in the heat",
+    metaTitle: "How to cool down a hot car fast and stay safe",
     metaDescription:
+      "How hot a parked car gets, the quickest way to cool it down, and why you should never leave a child or pet inside. Based on university and safety research.",
+    summary:
       "How hot a parked car really gets, the quickest way to cool it down, and why you should never leave a child or pet inside. Based on university and road safety research.",
     intro:
       "A car parked in the sun gets much hotter inside than the air outside. Here is how hot it gets, the quickest way to cool it down, and how to keep children and pets safe.",
@@ -365,8 +374,10 @@ export const guides: Guide[] = [
     slug: "recirculation-vs-fresh-air",
     label: "Recirculation or fresh air?",
     h1: "Recirculation or fresh air: which aircon setting should you use?",
-    metaTitle: "Car aircon recirculation or fresh air: which should you use?",
+    metaTitle: "Recirculation or fresh air? Car aircon settings",
     metaDescription:
+      "What the car aircon recirculation button does, when it helps on hot, dusty days and when to switch back to fresh air to stop stuffy air and misted windows.",
+    summary:
       "What the recirculation button does, when it helps (hot days, dust and fumes) and when to switch back to fresh air (stuffy air and misted windows). Based on research and carmaker advice.",
     intro:
       "Most cars have a button with a curved arrow inside a car outline. It switches between recirculating the air inside the car and drawing in fresh air from outside. Each has its time.",
@@ -470,6 +481,8 @@ export const guides: Guide[] = [
     h1: "How to look after your car aircon: 7 simple tips",
     metaTitle: "How to look after your car aircon: 7 simple tips",
     metaDescription:
+      "Keep your car aircon cold for longer: run it in winter, change the cabin filter, know when it needs a service and avoid DIY top-up cans. Expert advice.",
+    summary:
       "Keep your car's aircon cold for longer: run it in winter, change the cabin filter, know when it needs a service, and avoid DIY top-up cans. Advice from parts makers and motoring groups.",
     intro:
       "A car aircon doesn't need much attention, but a few habits keep it cooling well and help you avoid expensive repairs.",
@@ -588,6 +601,8 @@ export const guides: Guide[] = [
     h1: "How to check the aircon before you buy a used car",
     metaTitle: "How to check the aircon before you buy a used car",
     metaDescription:
+      "A simple aircon check to do before you buy a used or imported car in Zimbabwe: what to test, what to look and listen for, and the warning signs to watch.",
+    summary:
       "A simple aircon check you can do before you buy a used or imported car in Zimbabwe: what to test, what to look and listen for, and the warning signs sellers hide.",
     intro:
       "Aircon faults are easy to miss on a quick look round a car, and some are expensive to fix. These checks take about ten minutes and need no tools.",
@@ -682,10 +697,44 @@ export const guides: Guide[] = [
     },
     sources: [src.chronicle, src.racUsed, src.parkers],
   },
+  // Ten more guides, added in December 2026, are in lib/guides-2026-12.ts.
+  ...decemberGuides,
 ]
 
 // The gas guide is its own page at /which-aircon-gas/, but it's listed with the guides.
 export const guideLinks = [
   { href: "/which-aircon-gas/", label: "Which aircon gas does my car use?", description: "R134a or R1234yf: how to check before you book a regas." },
-  ...guides.map((g) => ({ href: `/guides/${g.slug}/`, label: g.h1, description: g.metaDescription })),
+  ...guides.map((g) => ({ href: `/guides/${g.slug}/`, label: g.h1, description: g.summary ?? g.metaDescription })),
+]
+
+// The footer lists the first guides (the gas guide and the five from November 2026), then links to all of them.
+export const footerGuideLinks = guideLinks.slice(0, 6)
+
+// Guides linked from each service page, under "Guides that may help".
+const serviceGuideSlugs: Record<string, string[]> = {
+  "car-aircon-regas": ["how-often-regas-car-aircon", "diy-aircon-regas-kits", "aircon-service-vs-regas", "car-aircon-not-cold"],
+  "aircon-leak-repairs": ["car-aircon-not-cold", "how-often-regas-car-aircon", "diy-aircon-regas-kits"],
+  "cabin-filter-replacement": ["car-aircon-smell", "demist-car-windows", "recirculation-vs-fresh-air"],
+  "aircon-compressor-repairs": ["car-aircon-noises", "aircon-cold-then-warm", "how-car-aircon-works"],
+  "condenser-evaporator-repairs": ["aircon-cold-then-warm", "car-aircon-smell", "aircon-water-leaking-inside-car"],
+  "aircon-electrical-fan-faults": ["aircon-cold-then-warm", "car-aircon-noises", "car-aircon-not-cold"],
+  "aircon-check-ups": ["car-aircon-not-cold", "aircon-water-leaking-inside-car", "aircon-service-vs-regas", "how-car-aircon-works"],
+}
+
+export function guidesForService(serviceSlug: string) {
+  return (serviceGuideSlugs[serviceSlug] ?? []).map((slug) => {
+    const g = guides.find((x) => x.slug === slug)
+    if (!g) throw new Error(`Unknown guide "${slug}" in serviceGuideSlugs`)
+    return { href: `/guides/${g.slug}/`, label: g.h1 }
+  })
+}
+
+// Shown on the home page under "Common aircon problems".
+export const problemGuideSlugs = [
+  "car-aircon-not-cold",
+  "aircon-cold-then-warm",
+  "car-aircon-smell",
+  "car-aircon-noises",
+  "aircon-water-leaking-inside-car",
+  "demist-car-windows",
 ]

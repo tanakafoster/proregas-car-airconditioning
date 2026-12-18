@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const guide = guides.find((g) => g.slug === slug)
   if (!guide) return {}
-  return pageMetadata({ path: `/guides/${slug}`, title: guide.metaTitle, description: guide.metaDescription })
+  return pageMetadata({ path: `/guides/${slug}`, title: guide.metaTitle, description: guide.metaDescription, type: "article" })
 }
 
 // All the text in a guide, in reading order, to number its sources.
@@ -129,11 +129,19 @@ export default async function GuidePage({ params }: Props) {
     headline: guide.h1,
     description: guide.metaDescription,
     datePublished: guide.published,
-    dateModified: guide.published,
+    dateModified: guide.updated ?? guide.published,
+    inLanguage: "en-ZW",
     mainEntityOfPage: `${site.url}${path}/`,
     image: `${site.url}/og.png`,
     author: { "@type": "Organization", name: site.name, url: site.url },
-    publisher: { "@type": "Organization", name: site.name, url: site.url },
+    publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: `${site.url}/icon.svg` } },
+  }
+
+  // The questions shown at the bottom of the guide, as structured data.
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: guide.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
   }
 
   const others = guideLinks.filter((g) => g.href !== `${path}/`)
@@ -141,6 +149,7 @@ export default async function GuidePage({ params }: Props) {
   return (
     <>
       <JsonLd data={articleLd} />
+      <JsonLd data={faqLd} />
       <PageHero
         crumbs={[
           { href: "/", label: "Home" },

@@ -6,6 +6,7 @@ export const dynamic = "force-static"
 
 // Every page on the site. Addresses end in "/" to match the canonical URLs (next.config.mjs sets trailingSlash).
 export default function sitemap(): MetadataRoute.Sitemap {
+  // New pages added to lib/site.ts or lib/guides.ts appear here automatically.
   const page = (path: string, priority: number, changeFrequency: "monthly" | "yearly" = "monthly") => ({
     url: `${site.url}${path}`,
     changeFrequency,
@@ -24,6 +25,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/contact/", 0.7),
     page("/which-aircon-gas/", 0.6, "yearly"),
     page("/guides/", 0.6),
-    ...guides.map((g) => page(`/guides/${g.slug}/`, 0.6, "yearly")),
+    ...guides.map((g) => ({ ...page(`/guides/${g.slug}/`, 0.6, "yearly"), lastModified: g.updated ?? g.published })),
   ]
 }
