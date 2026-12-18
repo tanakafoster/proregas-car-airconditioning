@@ -8,7 +8,7 @@ import { faqs, services, site } from "@/lib/site"
 
 export const metadata: Metadata = pageMetadata({
   path: "/faq",
-  title: "Car aircon questions",
+  title: "Car aircon regas questions and answers, Harare",
   description: `Answers about car aircon regas in ${site.city}: what it costs, whether we come to you, which gas we use, and what it means when the aircon blows cold then warm.`,
 })
 

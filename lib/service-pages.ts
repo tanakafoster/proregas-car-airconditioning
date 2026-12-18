@@ -20,7 +20,7 @@ export type ServicePage = {
 export const servicePages: Record<ServiceSlug, ServicePage> = {
   "car-aircon-regas": {
     metaTitle: "R134a Car Aircon Regas in Harare, from $30",
-    metaDescription: "Car aircon not blowing cold? We regas with R134a from $30 and come to your home, work or wherever your car is parked in Harare.",
+    metaDescription: "Car aircon not blowing cold? We regas with R134a from $30 and come to your home, work or wherever your car is parked in Harare. Call or WhatsApp for a quote.",
     h1: "R134a car aircon regas in Harare",
     intro: "If your aircon blows cool but not cold, the gas may be low. The gas is not used up as the aircon runs, so a car only needs a regas when some of it has escaped. We come to you anywhere in Harare and regas with R134a from $30.",
     signs: [
@@ -136,8 +136,8 @@ export const servicePages: Record<ServiceSlug, ServicePage> = {
     ],
   },
   "aircon-compressor-repairs": {
-    metaTitle: "Car Aircon Compressor Repair & Replacement, Harare",
-    metaDescription: "Noisy aircon compressor, or a clutch that won't engage? Low gas, a fuse, a relay or a pressure switch can be to blame. We repair and replace compressors in Harare.",
+    metaTitle: "Aircon Compressor Repair & Replacement, Harare",
+    metaDescription: "Noisy aircon compressor or a clutch that won't engage? Low gas, a fuse, relay or pressure switch can be to blame. We repair and replace compressors in Harare.",
     h1: "Car aircon compressor repair and replacement in Harare",
     intro: "The compressor is the pump that pushes the gas round your aircon, and it is usually driven by a belt from the engine. A strange noise, or a clutch that won't engage, does not always mean the compressor itself has failed. We come to you in Harare to check what is causing it.",
     signs: [

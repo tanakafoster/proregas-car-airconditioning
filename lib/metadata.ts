@@ -12,26 +12,30 @@ function shortHash(text: string) {
 const design = "white-chelsea-blue"
 const ogVersion = shortHash([design, site.tagline, site.gas, site.regasFrom, site.city, site.phoneDisplay, site.domain].join("|"))
 
-export const homeTitle = `${site.name} | Car Aircon Regas ${site.city} from ${site.regasFrom}`
-export const homeDescription = `${site.tagline} in ${site.city}. ${site.gas} regas from ${site.regasFrom}. Call or WhatsApp ${site.phoneLocal}. We come to your home or office.`
+// Kept under 60 characters, with the main search phrase first.
+export const homeTitle = `Mobile Car Aircon Regas in ${site.city} from ${site.regasFrom} | ${site.shortName}`
+export const homeDescription = `${site.tagline} in ${site.city}. ${site.gas} regas from ${site.regasFrom}. We come to your home or office. Call or WhatsApp ${site.phoneLocal}.`
 
 // Shared Open Graph fields. Next replaces openGraph as a whole per page, so pages spread this instead of setting a partial object.
+export const ogImage = { url: `/og.png?v=${ogVersion}`, width: 1200, height: 630, alt: `${site.name}: ${site.tagline}` }
+
 export const baseOpenGraph = {
   type: "website" as const,
   locale: "en_ZW",
   siteName: site.name,
   title: `${site.name} | ${site.tagline}`,
   description: `Mobile ${site.gas} car aircon regas from ${site.regasFrom} in ${site.city}. Call or WhatsApp ${site.phoneLocal}.`,
-  images: [{ url: `/og.png?v=${ogVersion}`, width: 1200, height: 630, alt: `${site.name}: ${site.tagline}` }],
+  images: [ogImage],
 }
 
 // Title, description, canonical address and share tags for one page. `path` is the page's address, e.g. "/pricing".
 // The layout adds " | ProRegas" to the title.
-export function pageMetadata({ path, title, description }: { path: string; title: string; description: string }): Metadata {
+export function pageMetadata({ path, title, description, type = "website" }: { path: string; title: string; description: string; type?: "website" | "article" }): Metadata {
   return {
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { ...baseOpenGraph, url: path, title: `${title} | ${site.shortName}`, description },
+    openGraph: { ...baseOpenGraph, type, url: path, title: `${title} | ${site.shortName}`, description },
+    twitter: { card: "summary_large_image", title: `${title} | ${site.shortName}`, description, images: [ogImage] },
   }
 }

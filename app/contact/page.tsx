@@ -7,7 +7,7 @@ import { site } from "@/lib/site"
 
 export const metadata: Metadata = pageMetadata({
   path: "/contact",
-  title: "Contact us",
+  title: "Book a car aircon regas in Harare: contact us",
   description: `Call or WhatsApp ${site.shortName} on ${site.phoneLocal} to book a mobile car aircon regas or repair in ${site.city}, or send us your car's details with the quote form.`,
 })
 

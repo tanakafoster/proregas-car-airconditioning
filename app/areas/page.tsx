@@ -8,7 +8,7 @@ import { areaGroups, areas, site } from "@/lib/site"
 
 export const metadata: Metadata = pageMetadata({
   path: "/areas",
-  title: `Areas we cover in ${site.city}`,
+  title: `Mobile car aircon regas: areas we cover in ${site.city}`,
   description: `Mobile car aircon regas and repairs in ${areas.length} ${site.city} suburbs and nearby towns, from Borrowdale to Waterfalls, Chitungwiza and Ruwa. We come to you.`,
 })
 
