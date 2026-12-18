@@ -2,7 +2,11 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { site, telHref } from "@/lib/site"
 
-export const metadata: Metadata = { title: "Page not found" }
+// Next adds a noindex tag to this page, and static hosts serve it as 404.html with a 404 status.
+export const metadata: Metadata = {
+  title: "Page not found",
+  description: "This page doesn't exist. Go back to the ProRegas home page, or call or WhatsApp us to book a car aircon regas in Harare.",
+}
 
 export default function NotFound() {
   return (
