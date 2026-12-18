@@ -1,6 +1,6 @@
 import { MapPin, Phone } from "lucide-react"
 import { Logo, WhatsAppIcon } from "@/components/icons"
-import { guideLinks } from "@/lib/guides"
+import { footerGuideLinks } from "@/lib/guides"
 import { popularAreas, services, site, telHref, whatsappHref } from "@/lib/site"
 
 const pages = [
@@ -90,7 +90,7 @@ export function Footer() {
           </ul>
           <Heading className="mt-8">Guides</Heading>
           <ul className="mt-4 space-y-2 text-sm">
-            {guideLinks.map((g) => (
+            {footerGuideLinks.map((g) => (
               <li key={g.href}>
                 <a href={g.href} className={linkClass}>
                   {g.label}

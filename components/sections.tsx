@@ -2,6 +2,7 @@ import Link from "next/link"
 import { ArrowRight, CheckCircle2, Cog, Gauge, Layers, MapPin, Phone, Search, Snowflake, Truck, Wind, Zap } from "lucide-react"
 import { WhatsAppIcon } from "@/components/icons"
 import { QuoteForm } from "@/components/quote-form"
+import { guides, problemGuideSlugs } from "@/lib/guides"
 import {
   areaGroups,
   brands,
@@ -340,6 +341,37 @@ export function FaqList({ items }: { items: readonly { q: string; a: string }[] 
         </details>
       ))}
     </div>
+  )
+}
+
+// Links to the guides for the problems people search for most, so each one is a click from the home page.
+export function ProblemGuides() {
+  const list = problemGuideSlugs.map((slug) => guides.find((g) => g.slug === slug)!)
+  return (
+    <section id="problems" className="bg-slate-50 py-20">
+      <div className="mx-auto max-w-7xl px-4 lg:px-8">
+        <SectionTitle
+          eyebrow="Guides"
+          title="Common car aircon problems"
+          intro="Not cold, going warm, smelling or making a noise? Our guides explain what it usually means and what fixes it."
+        />
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {list.map((g) => (
+            <li key={g.slug} className="rounded-2xl border border-slate-200 bg-white p-6 transition hover:border-ice-deep">
+              <h3 className="text-lg font-bold text-ink">
+                <Link href={`/guides/${g.slug}`} className="hover:text-navy hover:underline">
+                  {g.h1}
+                </Link>
+              </h3>
+              <p className="mt-2 text-slate-600">{g.intro.split(". ")[0]}.</p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-10 text-center">
+          <MoreLink href="/guides">All car aircon guides</MoreLink>
+        </p>
+      </div>
+    </section>
   )
 }
 

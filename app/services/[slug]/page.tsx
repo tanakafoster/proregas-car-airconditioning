@@ -5,8 +5,9 @@ import { CheckCircle2 } from "lucide-react"
 import { BookingBox, H2, JsonLd, PageHero } from "@/components/page"
 import { FaqList, HowItWorks, MoreLink, ServiceCards } from "@/components/sections"
 import { pageMetadata } from "@/lib/metadata"
+import { guidesForService } from "@/lib/guides"
 import { servicePages } from "@/lib/service-pages"
-import { popularAreas, services, site } from "@/lib/site"
+import { popularAreas, services, businessRef, site } from "@/lib/site"
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -45,15 +46,23 @@ export default async function ServicePage({ params }: Props) {
     description: page.metaDescription,
     url: `${site.url}/services/${slug}/`,
     areaServed: { "@type": "City", name: site.city },
-    provider: { "@type": "AutoRepair", name: site.name, telephone: site.phoneIntl, url: site.url },
+    provider: businessRef,
     ...(isRegas
       ? { offers: { "@type": "Offer", priceSpecification: { "@type": "PriceSpecification", minPrice: site.regasFromUsd, priceCurrency: "USD" } } }
       : {}),
   }
 
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: page.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  }
+  const relatedGuides = guidesForService(service.slug)
+
   return (
     <>
       <JsonLd data={serviceLd} />
+      <JsonLd data={faqLd} />
       <PageHero
         crumbs={[
           { href: "/", label: "Home" },
@@ -131,6 +140,21 @@ export default async function ServicePage({ params }: Props) {
             </Link>
           </p>
         </section>
+
+        {relatedGuides.length > 0 && (
+          <section className="mt-14" aria-labelledby="guides">
+            <H2 id="guides">Guides that may help</H2>
+            <ul className="mt-6 space-y-3 text-lg">
+              {relatedGuides.map((g) => (
+                <li key={g.href}>
+                  <Link href={g.href} className="font-semibold text-navy underline">
+                    {g.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <section className="mt-14" aria-labelledby="areas">
           <H2 id="areas">Where we come to you</H2>

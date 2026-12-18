@@ -13,6 +13,7 @@ const nav = [
   { href: "/pricing", label: "Pricing" },
   { href: "/car-brands", label: "Car Brands" },
   { href: "/areas", label: "Areas" },
+  { href: "/guides", label: "Guides" },
   { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
 ]

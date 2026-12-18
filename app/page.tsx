@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Brands, Contact, Faq, Hero, HowItWorks, Locations, Pricing, Services } from "@/components/sections"
+import { Brands, Contact, Faq, Hero, HowItWorks, Locations, Pricing, ProblemGuides, Services } from "@/components/sections"
 import { baseOpenGraph } from "@/lib/metadata"
 
 export const metadata: Metadata = {
@@ -18,6 +18,7 @@ export default function Home() {
       <Brands />
       <Locations />
       <Faq />
+      <ProblemGuides />
       <Contact />
     </>
   )

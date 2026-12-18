@@ -1,7 +1,8 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { breadcrumbLd, JsonLd } from "@/components/page"
 import { CallButtons } from "@/components/sections"
-import { baseOpenGraph } from "@/lib/metadata"
+import { baseOpenGraph, ogImage } from "@/lib/metadata"
 import { site } from "@/lib/site"
 
 const path = "/which-aircon-gas"
@@ -12,8 +13,30 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: path },
-  openGraph: { ...baseOpenGraph, url: path, title, description },
+  openGraph: { ...baseOpenGraph, type: "article", url: path, title, description },
+  twitter: { card: "summary_large_image", title, description, images: [ogImage] },
 }
+
+const articleLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "Which aircon gas does my car use?",
+  description,
+  datePublished: "2026-11-07",
+  dateModified: "2026-11-07",
+  inLanguage: "en-ZW",
+  mainEntityOfPage: `${site.url}${path}/`,
+  image: `${site.url}/og.png`,
+  author: { "@type": "Organization", name: site.name, url: site.url },
+  publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: `${site.url}/icon.svg` } },
+}
+
+const related = [
+  { href: "/guides/how-car-aircon-works/", label: "How does car aircon work?" },
+  { href: "/guides/diy-aircon-regas-kits/", label: "DIY aircon regas kits vs a professional regas" },
+  { href: "/guides/check-aircon-before-buying-used-car/", label: "How to check the aircon before you buy a used car" },
+  { href: "/services/car-aircon-regas/", label: "R134a car aircon regas in Harare" },
+]
 
 // Listed in the order the page first cites them. The [1], [2]... links and the Sources list use these numbers.
 const sources = [
@@ -120,6 +143,13 @@ function H2({ children }: { children: React.ReactNode }) {
 export default function WhichAirconGas() {
   return (
     <>
+      <JsonLd data={articleLd} />
+      <JsonLd
+        data={breadcrumbLd([
+          { href: "/", label: "Home" },
+          { href: path, label: "Which aircon gas?" },
+        ])}
+      />
       <section className="frost text-white">
         <div className="mx-auto max-w-3xl px-4 py-14 lg:px-8 lg:py-20">
           <nav aria-label="Breadcrumb" className="text-sm text-white/80">
@@ -247,6 +277,17 @@ export default function WhichAirconGas() {
             <CallButtons message="Hi ProRegas, which aircon gas does my car use? It's a " tone="light" />
           </div>
         </div>
+
+        <H2>Related guides</H2>
+        <ul className="mt-4 space-y-3 text-lg">
+          {related.map((r) => (
+            <li key={r.href}>
+              <Link href={r.href} className="font-semibold text-navy underline">
+                {r.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
 
         <h2 className="mt-12 text-lg font-bold">Sources</h2>
         <ol className="mt-3 list-decimal space-y-2 pl-6 text-sm text-slate-600">
