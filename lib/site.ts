@@ -24,6 +24,10 @@ export const site = {
   gas: "R134a",
 }
 
+// The business is described once in structured data (app/layout.tsx), with this @id. Other pages point to it.
+export const businessId = `${site.url}/#business`
+export const businessRef = { "@type": "AutoRepair", "@id": businessId, name: site.name, telephone: site.phoneIntl, url: site.url }
+
 export const telHref = `tel:${site.phoneIntl}`
 export const whatsappNumber = site.phoneIntl.replace("+", "")
 export const defaultWhatsappMessage = "Hi ProRegas, I'd like to book a car aircon regas."
@@ -194,5 +198,26 @@ export const faqs = [
   {
     q: "My aircon blows cold then warm. Is it just gas?",
     a: "Sometimes. It can also be the compressor clutch, a fan, a pressure switch or a blocked condenser. Tell us what it's doing and we'll check what's causing it.",
+  },
+  // Added in the December 2026 SEO pass. Each answer repeats only what other pages already say about the business.
+  {
+    q: "Which areas do you cover?",
+    a: `We come to you across ${site.city}'s northern, eastern, western and southern suburbs, the CBD and industrial areas, and Chitungwiza, Epworth and Ruwa. Our areas page lists every suburb. If yours isn't listed, call us to check.`,
+  },
+  {
+    q: "What aircon repairs do you do?",
+    a: "Besides regas, we repair gas leaks, check and replace cabin filters, repair and replace compressors, replace damaged condensers, and fix electrical and fan faults. If you're not sure what's wrong, we check it and tell you what it needs.",
+  },
+  {
+    q: "How do I book?",
+    a: `Call or WhatsApp ${site.phoneLocal} with your car's make, model, year and where it's parked, and tell us what the aircon is doing. You can also fill in the quote form on our contact page, which sends your details to us on WhatsApp.`,
+  },
+  {
+    q: "How often does a car need a regas?",
+    a: "Most carmakers suggest about every two years, because a little gas seeps out each year. If yours needs one every few months, it probably has a leak that needs fixing.",
+  },
+  {
+    q: "Can I top up the gas myself with a DIY kit?",
+    a: "Motoring groups advise against it. A can can't tell how much gas is already in the system, so it's easy to overfill it, and the wrong gas or a sealant can damage the compressor. It also does nothing about a leak.",
   },
 ]

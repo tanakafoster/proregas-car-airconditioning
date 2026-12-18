@@ -4,7 +4,7 @@ import { notFound } from "next/navigation"
 import { H2, JsonLd, PageHero } from "@/components/page"
 import { BrandChips, Contact, HowItWorks, PriceCard, ServiceCards } from "@/components/sections"
 import { pageMetadata } from "@/lib/metadata"
-import { brandList, site } from "@/lib/site"
+import { brandList, businessRef, site } from "@/lib/site"
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -60,7 +60,7 @@ export default async function BrandPage({ params }: Props) {
     serviceType: "Car air conditioning regas and repair",
     url: `${site.url}/car-brands/${slug}/`,
     areaServed: { "@type": "City", name: site.city },
-    provider: { "@type": "AutoRepair", name: site.name, telephone: site.phoneIntl, url: site.url },
+    provider: businessRef,
   }
 
   return (

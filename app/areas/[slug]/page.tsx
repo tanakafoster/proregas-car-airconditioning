@@ -6,7 +6,7 @@ import { H2, JsonLd, PageHero } from "@/components/page"
 import { Contact, HowItWorks, MoreLink, PriceCard, ServiceCards } from "@/components/sections"
 import { areaFacts } from "@/lib/area-facts"
 import { pageMetadata } from "@/lib/metadata"
-import { areaGroups, areas, inName, inPlaceName, placeName, site } from "@/lib/site"
+import { areaGroups, areas, inName, inPlaceName, placeName, businessRef, site } from "@/lib/site"
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -46,7 +46,7 @@ export default async function AreaPage({ params }: Props) {
     serviceType: "Car air conditioning regas and repair",
     url: `${site.url}/areas/${slug}/`,
     areaServed: { "@type": "Place", name: placeName(area) },
-    provider: { "@type": "AutoRepair", name: site.name, telephone: site.phoneIntl, url: site.url },
+    provider: businessRef,
   }
 
   const localSteps = [
